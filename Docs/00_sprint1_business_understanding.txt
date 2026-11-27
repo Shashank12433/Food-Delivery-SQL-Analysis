@@ -1,0 +1,66 @@
+-- SPRINT 1: BUSINESS UNDERSTANDING & ER DIAGRAM ANALYSIS (NO SQL)
+-- Reference Date Rule: Treat MAX(order_date) in orders as "today".
+
+-- 1. Customer ordering behaviour:
+--    Tables & Columns: customers (customer_id, first_name, last_name, customer_status, city, state, registration_date, preferred_payment_method)
+--                      and orders (order_id, customer_id, order_date, total_amount, order_status).
+--    Relationship: customers.customer_id (1) -> orders.customer_id (M).
+--    Analytical Flow: Connect customers to orders to examine order counts, total/average spend, order recency relative to MAX(order_date),
+--                     and how ordering behaviour differs across customer segments.
+
+-- 2. Repeat customers (> 1 order):
+--    Tables & Columns: orders (customer_id, order_id), optionally joined with customers (customer_id, first_name, last_name, customer_status).
+--    Relationship: customers.customer_id (1) -> orders.customer_id (M).
+--    Analytical Flow: Group order records by customer_id, count orders per customer, filter for counts > 1, and join customers when profile details are needed.
+
+-- 3. Comparing orders across restaurants:
+--    Tables & Columns: restaurants (restaurant_id, restaurant_name, cuisine_type, city, restaurant_status)
+--                      and orders (order_id, restaurant_id, order_status, total_amount, discount_amount).
+--    Relationship: restaurants.restaurant_id (1) -> orders.restaurant_id (M).
+--    Analytical Flow: Link restaurants to orders to compare order volume, delivered vs. cancelled counts, total/average revenue, and discounts per restaurant.
+
+-- 4. How customers use restaurants through orders:
+--    Tables & Columns: customers (customer_id, city, customer_status), orders (order_id, customer_id, restaurant_id, order_date, total_amount),
+--                      and restaurants (restaurant_id, restaurant_name, cuisine_type, price_range).
+--    Relationship: customers.customer_id -> orders.customer_id and restaurants.restaurant_id -> orders.restaurant_id.
+--    Analytical Flow: Use orders as the bridge between customers and restaurants to see which customer groups order from which restaurants,
+--                     cuisines, and price tiers, and how often they return.
+
+-- 5. Common payment methods & outcomes:
+--    Tables & Columns: orders (order_id, payment_method, payment_status, order_status, total_amount).
+--    Relationship: Self-contained within orders (no join needed).
+--    Analytical Flow: Group by payment_method and payment_status to compare transaction frequency, success/failure/pending rates, and total amount by outcome.
+
+-- 6. Which customers order which menu items:
+--    Tables & Columns: customers (customer_id, first_name, last_name), orders (order_id, customer_id),
+--                      order_items (order_item_id, order_id, menu_item_id, quantity, subtotal),
+--                      and menu_items (menu_item_id, item_name, item_category, vegetarian).
+--    Relationship: customers -> orders -> order_items <- menu_items.
+--    Analytical Flow: Traverse from customers through orders and order_items to menu_items to see item quantities and spend by customer.
+
+-- 7. Order statuses (Delivered, Cancelled, Processing, Pending):
+--    Tables & Columns: orders (order_id, order_status, payment_status, delivery_status, order_date, total_amount),
+--                      and optionally order_items (item_status, subtotal).
+--    Relationship: orders is primary; orders.order_id (1) -> order_items.order_id (M) for item-level status alignment.
+--    Analytical Flow: Group by order_status to compare order counts and revenue share across states, and cross-check payment and delivery statuses.
+
+-- 8. Restaurant performance across cuisines & locations:
+--    Tables & Columns: restaurants (restaurant_id, cuisine_type, city, state, rating, price_range, restaurant_status)
+--                      and orders (order_id, restaurant_id, order_status, total_amount).
+--    Relationship: restaurants.restaurant_id (1) -> orders.restaurant_id (M).
+--    Analytical Flow: Group by state/city and cuisine_type to compare restaurant counts, average ratings, order volumes, and order amounts.
+
+-- 9. Menu items belonging to restaurants:
+--    Tables & Columns: restaurants (restaurant_id, restaurant_name, cuisine_type, restaurant_status)
+--                      and menu_items (menu_item_id, restaurant_id, item_name, cuisine_type, item_category, price, vegetarian, availability, item_status).
+--    Relationship: restaurants.restaurant_id (1) -> menu_items.restaurant_id (M).
+--    Analytical Flow: Join restaurants to menu_items on restaurant_id to map items to restaurants, compare pricing/categories, and check status consistency.
+
+-- 10. Customers, restaurants & menu categories:
+--     Tables & Columns: customers (customer_id, customer_status, city), orders (order_id, customer_id, order_date, total_amount),
+--                       order_items (order_item_id, order_id, menu_item_id, quantity, subtotal),
+--                       menu_items (menu_item_id, restaurant_id, item_category, vegetarian),
+--                       and restaurants (restaurant_id, restaurant_name, city).
+--     Relationship: customers -> orders -> order_items <- menu_items <- restaurants.
+--     Analytical Flow: Join customers -> orders -> order_items -> menu_items -> restaurants to analyze how customer segments engage with
+--                      menu categories across restaurants.
