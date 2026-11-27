@@ -36,9 +36,9 @@ food-delivery-sql-analysis/
 │   ├── orders_01.csv
 │   └── order_items.csv
 ├── Diagrams/
-│   └── er_diagram.png
+│   └── ER_Diagram.png
 └── Presentation/
-    └── food_delivery_sql_presentation.pdf
+    └── Food_Delivery_SQL_Project_Presentation.pdf
 ```
 
 ---
