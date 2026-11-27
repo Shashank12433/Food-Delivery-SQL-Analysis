@@ -24,7 +24,7 @@ food-delivery-sql-analysis/
 ├── README.md
 ├── Docs/
 │   └── 00_sprint1_business_understanding.txt
-├── SQL/
+├── SQL query files/
 │   ├── 01_sprint2_schema_and_setup.sql
 │   ├── 02_sprint3_exploration.sql
 │   ├── 03_sprint4_analytics.sql
