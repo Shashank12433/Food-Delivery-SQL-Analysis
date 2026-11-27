@@ -22,22 +22,22 @@ An end-to-end relational database and SQL analytics project built in **MySQL** (
 ```text
 food-delivery-sql-analysis/
 ├── README.md
-├── docs/
+├── Docs/
 │   └── 00_sprint1_business_understanding.txt
-├── sql/
+├── SQL/
 │   ├── 01_sprint2_schema_and_setup.sql
 │   ├── 02_sprint3_exploration.sql
 │   ├── 03_sprint4_analytics.sql
 │   └── 04_functions_and_triggers.sql
-├── data/
+├── DataSets/
 │   ├── customers.csv
 │   ├── restaurants.csv
 │   ├── menu_items.csv
 │   ├── orders_01.csv
 │   └── order_items.csv
-├── diagrams/
+├── Diagram/
 │   └── er_diagram.png
-└── presentation/
+└── Presentation/
     └── food_delivery_sql_presentation.pdf
 ```
 
